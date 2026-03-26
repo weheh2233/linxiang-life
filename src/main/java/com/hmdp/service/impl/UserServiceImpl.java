@@ -1,9 +1,12 @@
 package com.hmdp.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.RandomUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.hmdp.dto.LoginFormDTO;
 import com.hmdp.dto.Result;
+import com.hmdp.dto.UserDTO;
 import com.hmdp.entity.User;
 import com.hmdp.mapper.UserMapper;
 import com.hmdp.service.IUserService;
@@ -65,17 +68,17 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
              //一致，根据手机号查询用户
 
         //mybatis plus自带的单表查询
-//下面这个是mybatis plus提供的，等同于 select * from user where phone=phone;
-        User user = query().eq("phone", phone).one();
-
+//下面这个是mybatis plus提供的，等同于 select * from user where phone=phone;   userMapper.selectByPhone(phone);
+        User user =query().eq("phone", phone).one();
         //判断用户是否存在
-    if(user==null){
+        if(user==null){
         //不存在则创建用户并返回用户信息
+            log.debug("用户不存在，开始创建用户");
             user=createUserWithPhone(phone);
         }
 
         //保存用户信息到session中
-        session.setAttribute("user",user);
+        session.setAttribute("user", BeanUtil.copyProperties(user,UserDTO.class));
         return Result.ok();
     }
 
@@ -83,6 +86,7 @@ private User createUserWithPhone(String phone) {
         User user = new User();
         user.setPhone(phone);
         user.setNickName(SystemConstants.USER_NICK_NAME_PREFIX + RandomUtil.randomString(10));
+        log.debug("准备保存用户到数据库：phone={}, nickName={}", phone, user.getNickName());
         save(user);
         return user;
     }
