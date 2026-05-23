@@ -19,28 +19,28 @@ public class RedissonConfig {
         // 配置类
         Config config = new Config();
         // 添加redis地址，这里添加了单节点地址，也可以使用config.userClusterServers()添加集群地址
-        config.useSingleServer().setAddress("redis://127.0.0.1").setPassword("123456");
+        config.useSingleServer().setAddress("redis://127.0.0.1:6379").setPassword("123456");
         // 创建RedissonClient对象
         return Redisson.create(config);
     }
 
-    @Bean
-    public RedissonClient redissonClient2(){
-        // 配置类
-        Config config = new Config();
-        // 添加redis地址，这里添加了单节点地址，也可以使用config.userClusterServers()添加集群地址
-        config.useSingleServer().setAddress("redis://127.0.0.1:6380");
-        // 创建RedissonClient对象
-        return Redisson.create(config);
-    }
-
-    @Bean
-    public RedissonClient redissonClient3(){
-        // 配置类
-        Config config = new Config();
-        // 添加redis地址，这里添加了单节点地址，也可以使用config.userClusterServers()添加集群地址
-        config.useSingleServer().setAddress("redis://127.0.0.1:6381");
-        // 创建RedissonClient对象
-        return Redisson.create(config);
-    }
+//    @Bean
+//    public RedissonClient redissonClient2(){
+//        // 配置类
+//        Config config = new Config();
+//        // 添加redis地址，这里添加了单节点地址，也可以使用config.userClusterServers()添加集群地址
+//        config.useSingleServer().setAddress("redis://127.0.0.1:6380");
+//        // 创建RedissonClient对象
+//        return Redisson.create(config);
+//    }
+//
+//    @Bean
+//    public RedissonClient redissonClient3(){
+//        // 配置类
+//        Config config = new Config();
+//        // 添加redis地址，这里添加了单节点地址，也可以使用config.userClusterServers()添加集群地址
+//        config.useSingleServer().setAddress("redis://127.0.0.1:6381");
+//        // 创建RedissonClient对象
+//        return Redisson.create(config);
+//    }
 }

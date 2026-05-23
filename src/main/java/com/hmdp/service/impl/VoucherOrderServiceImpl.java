@@ -1,5 +1,6 @@
 package com.hmdp.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.hmdp.dto.Result;
 import com.hmdp.entity.VoucherOrder;
@@ -8,16 +9,27 @@ import com.hmdp.service.ISeckillVoucherService;
 import com.hmdp.service.IVoucherOrderService;
 import com.hmdp.utils.RedisIdWorker;
 import com.hmdp.utils.UserHolder;
+import lombok.extern.slf4j.Slf4j;
+import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
+import org.springframework.aop.framework.AopContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.data.redis.connection.stream.*;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.PostConstruct;
+import javax.annotation.PreDestroy;
 import javax.annotation.Resource;
+import java.time.Duration;
 import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * <p>
@@ -28,6 +40,7 @@ import java.util.Collections;
  * @since 2021-12-22
  */
 @Service
+@Slf4j
 public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, VoucherOrder> implements IVoucherOrderService {
 
     @Autowired
@@ -49,25 +62,136 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
         SECKILL_SCRIPT.setResultType(Long.class);
     }
 
+
+    private static final ExecutorService SECKILL_ORDER_EXECUTOR = Executors.newSingleThreadExecutor();
+    private IVoucherOrderService proxy;//代理对象
+    private volatile boolean running = true; // 控制线程运行状态
+    
+    @PostConstruct//启动时执行
+    private void init(){
+        SECKILL_ORDER_EXECUTOR.submit(new VoucherOrderHandler()); //启动线程
+    }
+
+    @PreDestroy
+    private void destroy(){
+        running = false; // 停止线程循环
+        SECKILL_ORDER_EXECUTOR.shutdown(); // 关闭线程池
+        try {
+            if (!SECKILL_ORDER_EXECUTOR.awaitTermination(5, java.util.concurrent.TimeUnit.SECONDS)) {
+                SECKILL_ORDER_EXECUTOR.shutdownNow(); // 强制关闭
+            }
+        } catch (InterruptedException e) {
+            SECKILL_ORDER_EXECUTOR.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private class  VoucherOrderHandler implements Runnable{
+        String queueName="stream.orders";
+        
+        @Override
+        public void run() { //在线程里创建订单
+          try {
+              initConsumerGroup();
+          } catch (Exception e) {
+              log.error("初始化消费者组失败", e);
+              return;
+          }
+          
+          while(running){
+            try {
+                    List<MapRecord<String, Object,Object>> list=stringRedisTemplate.opsForStream().read(
+                            Consumer.from("g1","c1"),
+                            StreamReadOptions.empty().count(1).block(Duration.ofSeconds(2)),
+                            StreamOffset.create(queueName, ReadOffset.lastConsumed())
+                    );
+                    if(list==null||list.isEmpty()){
+                        continue;
+                    }
+
+              MapRecord<String, Object, Object> record=list.get(0);
+                Map<Object,Object> values=record.getValue();
+                VoucherOrder voucherOrder =BeanUtil.fillBeanWithMap(values,new VoucherOrder(),true);
+                handleVoucherOrder(voucherOrder);
+
+                    stringRedisTemplate.opsForStream().acknowledge(queueName,"g1",record.getId());
+                } catch (Exception e){
+                    log.error("处理订单异常",e);
+                    if (running) {
+                        handlePendingList();
+                    }
+                }
+            }
+
+        }
+
+        private void initConsumerGroup() {
+            try {
+                stringRedisTemplate.opsForStream().createGroup(queueName, "g1");
+                log.info("消费者组 g1 创建成功");
+            } catch (Exception e) {
+                log.warn("消费者组已存在或Stream不存在: {}", e.getMessage());
+            }
+        }
+
+        private void handlePendingList(){
+            while(running){
+                try {
+                    List<MapRecord<String, Object,Object>> list=stringRedisTemplate.opsForStream().read(
+                            Consumer.from("g1","c1"),
+                            StreamReadOptions.empty().count(1).block(Duration.ofSeconds(2)),
+                            StreamOffset.create(queueName, ReadOffset.from("0"))
+                    );
+                    if(list==null||list.isEmpty()){
+                        break;
+                    }
+                    MapRecord<String, Object, Object> record=list.get(0);
+                    Map<Object,Object> values=record.getValue();
+                    VoucherOrder voucherOrder =BeanUtil.fillBeanWithMap(values,new VoucherOrder(),true);
+                    handleVoucherOrder(voucherOrder);
+                    stringRedisTemplate.opsForStream().acknowledge(queueName,"g1",record.getId());
+                } catch (Exception e){
+                    log.error("处理pendingList异常",e);
+                    break;
+                }
+            }
+        }
+    }
+
+
+    private void handleVoucherOrder(VoucherOrder voucherOrder){ //这里的锁只是象征性的加一下
+          Long userId =voucherOrder.getUserId();
+        //创建锁对象
+        RLock lock=redissonClient.getLock("lock:order:"+userId);
+        boolean isLock=lock.tryLock();
+        //判断锁是否获取成功
+        if(!isLock) {
+          log.error("不允许重复下单");
+           return;
+        }
+        try {
+             proxy.createVoucherOrder(voucherOrder);
+        } finally {
+            lock.unlock();
+        }
+    }
+
     /**
-     * //     * 抢购优惠券优化1.0版：使用阻塞队列 和线程池方式
-     * //     * lua脚本，将判断秒杀库存和一人一单放在lua中让redis执行。
-     * //     *
-     * //     * @param voucherId 优惠卷id
-     * //     * @return
-     * //
+     *  秒杀优惠券
+     * @param voucherId
+     * @return
      */
     @Override
     public Result seckillVoucher(Long voucherId) {
         // 获取用户
         Long userId = UserHolder.getUser().getId();
-        // 生成订单号
-        long orderId = redisIdWorker.nextId("order");
-        // 执行lua脚本
+        Long orderId = redisIdWorker.nextId("order");
+
+        // 执行lua脚本：秒杀库存和一人一单放在lua中让redis执行
         Long result = stringRedisTemplate.execute(
                 SECKILL_SCRIPT,
                 Collections.emptyList(),
-                voucherId.toString(), userId.toString()
+                voucherId.toString(), userId.toString(),String.valueOf(orderId)
         );
         int r = result.intValue();
         // 判断结果是否为0
@@ -75,8 +199,8 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
             // 不为0，代表没有购买资格
             return Result.fail(r == 1 ? "库存不足" : "不能重复下单");
         }
-        // 为0，代表有秒杀资格，将下单信息保存到阻塞队列中
-        // TODO 保存阻塞队列
+            //获取代理对象
+        proxy=(IVoucherOrderService) AopContext.currentProxy();
         return Result.ok(orderId);
     }
 
@@ -141,34 +265,28 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
      * 所以将锁加在方法外。
      */
 	        @Transactional
-	        public Result createVoucherOrder(Long voucherId) {
+	        public void createVoucherOrder(VoucherOrder voucherOrder) {
             //一人一单逻辑：使用悲观锁解决。
-            Long userId = UserHolder.getUser().getId();
-    	        int count = query().eq("user_id", userId).eq("voucher_id", voucherId).count();
+            Long userId = voucherOrder.getUserId();
+    	        int count = query().eq("user_id", userId).eq("voucher_id", voucherOrder.getVoucherId()).count();
     	        //判断是否存在
     	        if (count > 0) {
         	            // 用户已经购买过了
-        	            return Result.fail("用户已经购买过一次！");
+        	            log.error("用户已经购买过一次！");
+                        return;
         	        }
 
     	        //扣减库存：使用悲观锁version版本号，解决库存超卖问题
     	        boolean success = seckillVoucherService.update().setSql("stock = stock - 1")
-    	                .eq("voucher_id", voucherId).gt("stock", 0).update();
+	                .eq("voucher_id", voucherOrder.getVoucherId()).gt("stock", 0).update();
                     if (!success) {
-                        return Result.fail("库存不足");
-                    }
-                    //创建订单
-                    VoucherOrder voucherOrder = new VoucherOrder();
-                    // 6.1.订单id
-                    long orderId = redisIdWorker.nextId("order");
-                    voucherOrder.setId(orderId);
-                    // 6.2.用户id
-                    voucherOrder.setUserId(userId);
-                    // 6.3.代金券id
-                    voucherOrder.setVoucherId(voucherId);
+                        log.error("库存不足");
+                        return;
+                    }     /*这一块相较于lua脚本操作的是数据库的数据*/
+
+
                     save(voucherOrder);
-                    //返回订单id
-                    return Result.ok(orderId);
+
                 }
 
 }
