@@ -14,13 +14,18 @@ import com.hmdp.service.IUserService;
 import com.hmdp.utils.RedisConstants;
 import com.hmdp.utils.RegexUtils;
 import com.hmdp.utils.SystemConstants;
+import com.hmdp.utils.UserHolder;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.redis.connection.BitFieldSubCommands;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -103,7 +108,69 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         return Result.ok(token);
     }
 
-private User createUserWithPhone(String phone) {
+    @Override
+    public Result sign() {
+        Long userId = UserHolder.getUser().getId();
+        String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern(":yyyyMM"));
+        String key = RedisConstants.USER_SIGN_KEY + userId + date;
+        int dayOfMonth = LocalDateTime.now().getDayOfMonth();   //获取今天是本月的第几天
+       //写入redis，存成BitMap格式
+        stringRedisTemplate.opsForValue().setBit(key, dayOfMonth - 1, true);
+
+
+
+        return Result.ok();
+
+    }
+
+    /**
+     * 统计用户连续签到次数
+     * @return
+     */
+    @Override
+    public Result signCount() {
+        Long userId = UserHolder.getUser().getId();
+        String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern(":yyyyMM"));
+        String key = RedisConstants.USER_SIGN_KEY + userId + date;
+        int dayOfMonth = LocalDateTime.now().getDayOfMonth();
+
+        List<Long> result=stringRedisTemplate.opsForValue().bitField(key,
+                BitFieldSubCommands.create()
+                        .get(BitFieldSubCommands.BitFieldType.unsigned(dayOfMonth)).valueAt(0)
+        );
+        if(result==null||result.isEmpty()){
+            return Result.ok(0);//没有任何签到结果
+        }
+        /*
+        * 为什么是 List？
+因为 Redis 的 BITFIELD 命令可以一次性执行多个操作，比如：
+        * // 可以同时执行多个 GET/SET 操作
+                 BitFieldSubCommands.create()
+                .get(unsigned(5)).valueAt(0)    // 第1个操作
+                .get(unsigned(3)).valueAt(10)   // 第2个操作
+                .set(unsigned(1)).valueAt(20).to(1)  // 第3个操作
+* 本次代码只执行了一个 GET 操作， result List 中只有一个元素，就是索引为 0 的那个值。
+        *
+        * */
+        Long num = result.get(0);
+        int count = 0;
+        while (true) {
+            if((num & 1)==0){
+                //若为0则未签到
+                break;
+            }else{
+                //不为零是已签到，计数器加一
+                count++;
+            }
+            num >>>= 1;//通过右移从今天往前 查连续签到的次数
+        }
+
+        return Result.ok(count);
+    }
+
+
+
+    private User createUserWithPhone(String phone) {
         User user = new User();
         user.setPhone(phone);
         user.setNickName(SystemConstants.USER_NICK_NAME_PREFIX + RandomUtil.randomString(10));
