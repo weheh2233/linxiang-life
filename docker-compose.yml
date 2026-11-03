@@ -1,0 +1,36 @@
+# 本地开发依赖：Redis + RabbitMQ（MySQL 仍是本机安装，端口 3306）
+# 启动：docker compose up -d
+#
+# Redis   ：6379，密码 123456（与 application.yaml 一致）
+# RabbitMQ：5672（AMQP）、15672（管理台 guest/guest）
+
+services:
+  # 与 application.yaml 中 spring.redis 的配置保持一致：6379 / 密码 123456
+  redis:
+    image: redis:7-alpine
+    container_name: hmdp-redis
+    command: ["redis-server", "--requirepass", "123456", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  rabbitmq:
+    # 与 mp_docker_springcloud_RabbitMq_Es 项目使用同一镜像（本地已有，无需拉取）
+    # 基于 rabbitmq:3.13.7，已启用 management + delayed_message_exchange
+    image: mp_docker_springcloud_rabbitmq_es-rabbitmq:latest
+    container_name: hmdp-rabbitmq
+    ports:
+      - "5672:5672"      # AMQP 协议端口，应用连这个
+      - "15672:15672"    # 管理台
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  rabbitmq-data:

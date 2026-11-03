@@ -19,6 +19,20 @@ spring:
         max-idle: 10 # 最大空闲连接数
         min-idle: 1 # 最小空闲连接数
         time-between-eviction-runs: 10s # 空闲连接扫描时间
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    # 生产者确认：消息到交换机失败、或路由不到队列时能收到回调
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        # 先自动 ack，做可靠投递时再改 manual
+        acknowledge-mode: auto
+        prefetch: 1
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略非空字段
 mybatis-plus:
@@ -26,3 +40,13 @@ mybatis-plus:
 logging:
   level:
     com.hmdp: debug
+hmdp:
+  cache:
+    # mutex   ：互斥锁重建，保证同一时刻只有一次数据库查询（强一致）
+    # logical ：逻辑过期 + 异步重建，过期瞬间返回旧值（高可用）
+    strategy: mutex
+    # 逻辑过期策略下的逻辑过期时间（秒）
+    logical-expire-seconds: 20
+  # 秒杀订单 Stream 消费者名，多实例部署时必须改成不同的值（如 c1、c2）
+  mq:
+    consumer-name: c1

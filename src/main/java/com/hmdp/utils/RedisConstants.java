@@ -17,8 +17,13 @@ public class RedisConstants {
     public static final Long LOCK_SHOP_TTL = 10L;
 
     public static final String SECKILL_STOCK_KEY = "seckill:stock:";
+    /** 已下单用户集合，key 后缀为 voucherId */
+    public static final String SECKILL_ORDER_KEY = "seckill:order:";
     public static final String BLOG_LIKED_KEY = "blog:liked:";
     public static final String FEED_KEY = "feed:";
     public static final String SHOP_GEO_KEY = "shop:geo:";
     public static final String USER_SIGN_KEY = "sign:";
+    /** 优惠卷的开始、结束时间*/
+    public static final String SECKILL_BEGIN_KEY = "seckill:begin:";
+    public static final String SECKILL_END_KEY = "seckill:end:";
 }

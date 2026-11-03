@@ -1,0 +1,123 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "黑马点评-优惠券测试",
+    "version": "1.0.0"
+  },
+  "servers": [],
+  "paths": {
+    "/user/code": {
+      "post": {
+        "summary": "发送验证码",
+        "operationId": "sendCode",
+        "parameters": [
+          {
+            "name": "phone",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "example": "13800138000" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/user/login": {
+      "post": {
+        "summary": "登录，返回token",
+        "operationId": "login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "phone": { "type": "string", "example": "13800138000" },
+                  "code": { "type": "string", "example": "123456" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/voucher/seckill": {
+      "post": {
+        "summary": "创建秒杀券（免登录）",
+        "operationId": "addSeckillVoucher",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shopId": { "type": "integer", "example": 1 },
+                  "title": { "type": "string", "example": "100元代金券-测试" },
+                  "subTitle": { "type": "string", "example": "周一至周五可用" },
+                  "rules": { "type": "string", "example": "全场通用" },
+                  "payValue": { "type": "integer", "example": 8000 },
+                  "actualValue": { "type": "integer", "example": 10000 },
+                  "type": { "type": "integer", "example": 1 },
+                  "stock": { "type": "integer", "example": 100 },
+                  "beginTime": { "type": "string", "example": "2026-10-31T00:00:00" },
+                  "endTime": { "type": "string", "example": "2026-12-31T23:59:59" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/voucher/list/{shopId}": {
+      "get": {
+        "summary": "查询店铺优惠券（免登录）",
+        "operationId": "queryVoucherOfShop",
+        "parameters": [
+          {
+            "name": "shopId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "example": 1 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/voucher-order/seckill/{id}": {
+      "post": {
+        "summary": "秒杀下单（需登录）",
+        "operationId": "seckillVoucher",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "优惠券id",
+            "schema": { "type": "integer", "example": 2 }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": true,
+            "description": "登录返回的token",
+            "schema": { "type": "string", "example": "{{token}}" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    }
+  }
+}

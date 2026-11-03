@@ -59,7 +59,7 @@ public class SimpleRedisLock implements ILock {
         // 调用lua脚本
         stringRedisTemplate.execute(
                 UNLOCK_SCRIPT,
-                Collections.singletonList(KEY_PREFIX + name),
+                Collections.singletonList(KEY_PREFIX + name),//这行代码用于给 Lua 脚本传入参数，其中的参数分为两部分：KEYS 和 ARGV。
                 ID_PREFIX + Thread.currentThread().getId());
     }
 
