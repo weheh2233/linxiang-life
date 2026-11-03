@@ -47,6 +47,4 @@ hmdp:
     strategy: mutex
     # 逻辑过期策略下的逻辑过期时间（秒）
     logical-expire-seconds: 20
-  # 秒杀订单 Stream 消费者名，多实例部署时必须改成不同的值（如 c1、c2）
-  mq:
-    consumer-name: c1
+

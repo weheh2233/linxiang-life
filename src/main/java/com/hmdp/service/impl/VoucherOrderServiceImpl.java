@@ -161,70 +161,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
         }
     }
 
-    /**
-     * Stream 消费者：主循环消费新消息，定时任务回收卡住的消息。
-     */
-    private class VoucherOrderHandler implements Runnable {
 
-        private final String queueName = "stream.orders";
-
-        /** 正在处理的消息 ID（形如 1698765432100-0），扫描任务读到它时跳过 */
-        private volatile String processingId;
-
-        @Override
-        public void run() {
-            try {
-                initConsumerGroup();
-            } catch (Exception e) {
-                log.error("初始化消费者组失败", e);
-                return;
-            }
-
-            while (running) {
-                try {
-                    // ">" 表示只读取从未投递过的新消息
-                    List<MapRecord<String, Object, Object>> records = stringRedisTemplate.opsForStream().read(
-                            Consumer.from(GROUP_NAME, consumerName),
-                            StreamReadOptions.empty().count(1).block(Duration.ofSeconds(2)),
-                            StreamOffset.create(queueName, ReadOffset.lastConsumed())
-                    );
-                    if (records == null || records.isEmpty()) {
-                        continue;
-                    }
-                    handleRecord(records.get(0));
-                } catch (Exception e) {
-                    // 处理失败的消息不 ACK，会留在 PEL 中，由定时扫描任务重投
-                    log.error("处理订单异常", e);
-                }
-            }
-        }
-
-        private void initConsumerGroup() {
-            try {
-                stringRedisTemplate.opsForStream().createGroup(queueName, GROUP_NAME);
-                log.info("消费者组 {} 创建成功", GROUP_NAME);
-            } catch (Exception e) {
-                // 组已存在时会抛异常，属于正常情况
-                log.warn("消费者组已存在或 Stream 不存在: {}", e.getMessage());
-            }
-        }
-
-        /**
-         * 处理一条消息：反序列化 -> 建单 -> XACK。
-         *
-         * <p>只有建单成功才会 ACK；抛异常则不 ACK，消息留在 PEL 中等待重投。</p>
-         */
-        private void handleRecord(MapRecord<String, Object, Object> record) {
-            processingId = record.getId().getValue();
-            try {
-                Map<Object, Object> values = record.getValue();
-                VoucherOrder voucherOrder = BeanUtil.fillBeanWithMap(values, new VoucherOrder(), true);
-                handleVoucherOrder(voucherOrder);
-                stringRedisTemplate.opsForStream().acknowledge(queueName, GROUP_NAME, record.getId());
-            } finally {
-                processingId = null;
-            }
-        }
 
         /**
          * 扫描 PEL，把「已投递但未确认」的消息重新投递。
