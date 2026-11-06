@@ -1,9 +1,16 @@
 server:
   port: 8081
+  tomcat:
+    max-connections: 10000
+    accept-count: 2000
+    threads:
+      max: 800
 spring:
   application:
     name: hmdp
   datasource:
+    hikari:
+      maximum-pool-size: 50
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/hmdp?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: root
@@ -15,9 +22,9 @@ spring:
     database: 11
     lettuce:
       pool: # 连接池
-        max-active: 10 # 最大连接数
-        max-idle: 10 # 最大空闲连接数
-        min-idle: 1 # 最小空闲连接数
+        max-active: 50 # 最大连接数
+        max-idle: 20 # 最大空闲连接数
+        min-idle: 5 # 最小空闲连接数
         time-between-eviction-runs: 10s # 空闲连接扫描时间
   rabbitmq:
     host: 127.0.0.1
@@ -32,7 +39,7 @@ spring:
       simple:
         # 先自动 ack，做可靠投递时再改 manual
         acknowledge-mode: auto
-        prefetch: 1
+        prefetch: 1   # 每个线程一次只拿 1 条
         # 重试耗尽后不再重新入队，交给死信交换机
         default-requeue-rejected: false
         retry:
@@ -41,6 +48,8 @@ spring:
           initial-interval: 1000ms
           multiplier: 2.0
           max-interval: 10000ms
+        concurrency: 10       # 10 个消费线程
+        max-concurrency: 20   # 峰值可扩到 20
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略非空字段
 mybatis-plus:
