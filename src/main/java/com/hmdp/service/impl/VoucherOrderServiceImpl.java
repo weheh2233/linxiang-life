@@ -123,7 +123,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
             } catch (Exception e) {
                 // 发送失败：Redis 已经预扣，必须回补，否则库存少卖
                 log.error("秒杀消息发送失败, voucherId={}, userId={}", voucherId, userId, e);
-                rollbackSeckill(voucherId, userId);
+                selfProxy.rollbackSeckill(voucherId, userId);
                 return Result.fail("系统繁忙，请稍后再试");
             }
             return Result.ok(orderId);
@@ -219,7 +219,8 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
      *
      * <p>脚本内部用 SREM 的返回值做幂等判断，重复调用不会导致库存虚增。</p>
      */
-    private void rollbackSeckill(Long voucherId, Long userId) {
+    @Override
+    public void rollbackSeckill(Long voucherId, Long userId) {
         if (voucherId == null || userId == null) {
             log.error("回补失败，参数不完整: voucherId={}, userId={}", voucherId, userId);
             return;

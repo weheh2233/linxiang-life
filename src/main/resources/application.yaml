@@ -33,13 +33,21 @@ spring:
         # 先自动 ack，做可靠投递时再改 manual
         acknowledge-mode: auto
         prefetch: 1
+        # 重试耗尽后不再重新入队，交给死信交换机
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000ms
+          multiplier: 2.0
+          max-interval: 10000ms
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略非空字段
 mybatis-plus:
   type-aliases-package: com.hmdp.entity # 别名扫描包
 logging:
   level:
-    com.hmdp: debug
+    com.hmdp: info
 hmdp:
   cache:
     # mutex   ：互斥锁重建，保证同一时刻只有一次数据库查询（强一致）

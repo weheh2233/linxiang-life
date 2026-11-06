@@ -2,17 +2,16 @@ package com.hmdp.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.hmdp.dto.Result;
+import com.hmdp.entity.SeckillVoucher;
 import com.hmdp.entity.Voucher;
 import com.hmdp.mapper.VoucherMapper;
-import com.hmdp.entity.SeckillVoucher;
 import com.hmdp.service.ISeckillVoucherService;
 import com.hmdp.service.IVoucherService;
-import com.hmdp.utils.RedisConstants;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import com.hmdp.task.SeckillCacheWarmer;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -24,19 +23,16 @@ import java.util.List;
  * @since 2021-12-22
  */
 @Service
+@RequiredArgsConstructor
 public class VoucherServiceImpl extends ServiceImpl<VoucherMapper, Voucher> implements IVoucherService {
 
-    @Resource
-    private ISeckillVoucherService seckillVoucherService;
-
-    @Resource
-    private StringRedisTemplate stringRedisTemplate;
+    private final ISeckillVoucherService seckillVoucherService;
+    private final SeckillCacheWarmer seckillCacheWarmer;
 
     @Override
     public Result queryVoucherOfShop(Long shopId) {
         // 查询优惠券信息
         List<Voucher> vouchers = getBaseMapper().queryVoucherOfShop(shopId);
-        // 返回结果
         return Result.ok(vouchers);
     }
 
@@ -52,9 +48,9 @@ public class VoucherServiceImpl extends ServiceImpl<VoucherMapper, Voucher> impl
         seckillVoucher.setBeginTime(voucher.getBeginTime());
         seckillVoucher.setEndTime(voucher.getEndTime());
         seckillVoucherService.save(seckillVoucher);
-        // 预热秒杀库存到 Redis，秒杀 Lua 脚本从 seckill:stock:{voucherId} 读取库存
-        stringRedisTemplate.opsForValue().set(
-                RedisConstants.SECKILL_STOCK_KEY + voucher.getId(),
-                String.valueOf(voucher.getStock()));
+
+        // 立即预热到 Redis，与启动预热共用同一套逻辑；
+        // 否则活动期间新建的券不会被 Lua 识别，会一直返回"活动未开始"
+        seckillCacheWarmer.warmUp(seckillVoucher);
     }
 }

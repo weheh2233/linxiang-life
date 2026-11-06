@@ -20,4 +20,6 @@ public interface IVoucherOrderService extends IService<VoucherOrder> {
     void createVoucherOrder(VoucherOrder voucherOrder);
 
     void createOrderFromMessage(SeckillMessage message);
+
+    void rollbackSeckill(Long voucherId, Long userId);
 }
