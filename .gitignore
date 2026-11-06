@@ -29,5 +29,10 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+### 压测产物 ###
+loadtest/*.jtl
+loadtest/report-*/
+loadtest/jmeter*.log
+
 ### VS Code ###
 .vscode/

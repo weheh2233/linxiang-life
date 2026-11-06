@@ -1,3 +1,0 @@
-timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
-1793961597137,82,POST 秒杀,200,,秒杀线程组 1-2,text,true,,215,248,2,2,http://127.0.0.1:8081/voucher-order/seckill/19,82,0,1
-1793961596775,445,POST 秒杀,200,,秒杀线程组 1-1,text,true,,215,248,2,2,http://127.0.0.1:8081/voucher-order/seckill/19,445,0,29
