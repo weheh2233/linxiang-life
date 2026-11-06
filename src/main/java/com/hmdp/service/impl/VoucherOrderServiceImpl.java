@@ -7,6 +7,7 @@ import com.hmdp.entity.VoucherOrder;
 import com.hmdp.event.SeckillMessage;
 import com.hmdp.exception.DuplicateOrderException;
 import com.hmdp.mapper.VoucherOrderMapper;
+import com.hmdp.mq.SeckillCorrelationData;
 import com.hmdp.service.ISeckillVoucherService;
 import com.hmdp.service.IVoucherOrderService;
 import com.hmdp.utils.RedisConstants;
@@ -119,7 +120,9 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
                 rabbitTemplate.convertAndSend(
                         RabbitConfig.SECKILL_EXCHANGE,
                         RabbitConfig.SECKILL_BINDING_KEY,
-                        new SeckillMessage(orderId, voucherId, userId));
+                        new SeckillMessage(orderId, voucherId, userId),
+                        // 携带业务字段，确认失败时才能回补
+                        new SeckillCorrelationData(orderId.toString(), voucherId, userId));
             } catch (Exception e) {
                 // 发送失败：Redis 已经预扣，必须回补，否则库存少卖
                 log.error("秒杀消息发送失败, voucherId={}, userId={}", voucherId, userId, e);
