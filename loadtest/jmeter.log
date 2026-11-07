@@ -1,731 +1,208 @@
-2026-11-06 22:29:31,794 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
-2026-11-06 22:29:31,815 INFO o.a.j.JMeter: Loading user properties from: D:\Idea\tools\apache-jmeter-5.6.3\bin\user.properties
-2026-11-06 22:29:31,815 INFO o.a.j.JMeter: Loading system properties from: D:\Idea\tools\apache-jmeter-5.6.3\bin\system.properties
-2026-11-06 22:29:31,815 INFO o.a.j.JMeter: Setting JMeter property: threads=200
-2026-11-06 22:29:31,815 INFO o.a.j.JMeter: Setting JMeter property: ramp=1
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: Version 5.6.3
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: java.version=11.0.32.1
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: os.name=Windows 11
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: os.arch=amd64
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: os.version=10.0
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: file.encoding=GBK
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: java.awt.headless=true
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: Max memory     =1073741824
-2026-11-06 22:29:31,826 INFO o.a.j.JMeter: Available Processors =16
-2026-11-06 22:29:31,833 INFO o.a.j.JMeter: Default Locale=English (EN)
-2026-11-06 22:29:31,833 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
-2026-11-06 22:29:31,833 INFO o.a.j.JMeter: JMeterHome=D:\Idea\tools\apache-jmeter-5.6.3
-2026-11-06 22:29:31,833 INFO o.a.j.JMeter: user.dir  =D:\Idea\IDEA_Projects\hm-dianping\loadtest
-2026-11-06 22:29:31,834 INFO o.a.j.JMeter: PWD       =D:\Idea\IDEA_Projects\hm-dianping\loadtest
-2026-11-06 22:29:31,839 INFO o.a.j.JMeter: IP: 10.64.129.168 Name: Ciallo FullName: Ciallo
-2026-11-06 22:29:31,849 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'D:\Idea\IDEA_Projects\hm-dianping\loadtest\report-200'
-2026-11-06 22:29:31,852 INFO o.a.j.s.FileServer: Default base='D:\Idea\IDEA_Projects\hm-dianping\loadtest'
-2026-11-06 22:29:31,853 INFO o.a.j.s.FileServer: Set new base='D:\Idea\IDEA_Projects\hm-dianping\loadtest'
-2026-11-06 22:29:32,082 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
-2026-11-06 22:29:32,106 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
-2026-11-06 22:29:32,111 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
-2026-11-06 22:29:32,116 INFO o.a.j.s.SaveService: Loading file: seckill.jmx
-2026-11-06 22:29:32,185 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-11-06 22:29:32,185 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-11-06 22:29:32,185 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-11-06 22:29:32,185 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-11-06 22:29:32,185 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
-2026-11-06 22:29:32,185 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
-2026-11-06 22:29:32,194 INFO o.a.j.JMeter: Creating summariser <summary>
-2026-11-06 22:29:32,204 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
-2026-11-06 22:29:32,204 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: result-200.jtl
-2026-11-06 22:29:32,204 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: D:\Idea\tools\apache-jmeter-5.6.3\bin\reportgenerator.properties
-2026-11-06 22:29:32,205 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
-2026-11-06 22:29:32,211 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
-2026-11-06 22:29:32,214 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
-2026-11-06 22:29:32,214 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
-2026-11-06 22:29:32,214 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
-2026-11-06 22:29:32,214 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
-2026-11-06 22:29:32,214 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
-2026-11-06 22:29:32,214 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
-2026-11-06 22:29:32,214 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
-2026-11-06 22:29:32,216 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
-2026-11-06 22:29:32,222 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,223 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-11-06 22:29:32,225 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
-2026-11-06 22:29:32,225 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
-2026-11-06 22:29:32,225 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
-2026-11-06 22:29:32,226 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
-2026-11-06 22:29:32,226 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
-2026-11-06 22:29:32,226 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
-2026-11-06 22:29:32,237 INFO o.a.j.e.StandardJMeterEngine: Running the test!
-2026-11-06 22:29:32,238 INFO o.a.j.s.SampleEvent: List of sample_variables: []
-2026-11-06 22:29:32,239 INFO o.a.j.s.SampleEvent: List of sample_variables: []
-2026-11-06 22:29:32,248 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
-2026-11-06 22:29:32,248 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
-2026-11-06 22:29:32,554 INFO o.a.j.JMeter: Running test (1793975372554)
-2026-11-06 22:29:32,568 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : 秒杀线程组
-2026-11-06 22:29:32,569 INFO o.a.j.e.StandardJMeterEngine: Starting 200 threads for group 秒杀线程组.
-2026-11-06 22:29:32,569 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
-2026-11-06 22:29:32,569 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=200 ramp-up=1 delayedStart=false
-2026-11-06 22:29:32,689 INFO o.a.j.t.ThreadGroup: Started thread group number 1
-2026-11-06 22:29:32,690 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
-2026-11-06 22:29:32,872 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-1
-2026-11-06 22:29:32,888 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-2
-2026-11-06 22:29:32,891 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-3
-2026-11-06 22:29:32,892 INFO o.a.j.s.FileServer: Stored: tokens.csv
-2026-11-06 22:29:32,895 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-4
-2026-11-06 22:29:32,904 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-5
-2026-11-06 22:29:32,904 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-6
-2026-11-06 22:29:32,913 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-8
-2026-11-06 22:29:32,915 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-7
-2026-11-06 22:29:32,917 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-13
-2026-11-06 22:29:32,922 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-11
-2026-11-06 22:29:32,922 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-9
-2026-11-06 22:29:32,927 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-10
-2026-11-06 22:29:32,931 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-12
-2026-11-06 22:29:32,938 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-15
-2026-11-06 22:29:32,940 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-14
-2026-11-06 22:29:32,948 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-16
-2026-11-06 22:29:32,951 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-17
-2026-11-06 22:29:32,956 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-18
-2026-11-06 22:29:32,957 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-19
-2026-11-06 22:29:32,958 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-23
-2026-11-06 22:29:32,960 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-20
-2026-11-06 22:29:32,962 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-21
-2026-11-06 22:29:32,968 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Ciallo
-2026-11-06 22:29:32,970 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-22
-2026-11-06 22:29:32,973 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-26
-2026-11-06 22:29:32,976 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
-2026-11-06 22:29:32,979 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
-2026-11-06 22:29:32,979 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
-2026-11-06 22:29:32,979 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
-2026-11-06 22:29:32,979 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
-2026-11-06 22:29:32,983 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-25
-2026-11-06 22:29:32,985 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-24
-2026-11-06 22:29:32,999 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-27
-2026-11-06 22:29:33,000 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-29
-2026-11-06 22:29:33,003 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-28
-2026-11-06 22:29:33,012 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-30
-2026-11-06 22:29:33,012 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-31
-2026-11-06 22:29:33,014 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-32
-2026-11-06 22:29:33,019 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-33
-2026-11-06 22:29:33,024 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-34
-2026-11-06 22:29:33,028 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-35
-2026-11-06 22:29:33,039 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-36
-2026-11-06 22:29:33,044 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-37
-2026-11-06 22:29:33,047 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-38
-2026-11-06 22:29:33,049 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-42
-2026-11-06 22:29:33,049 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-39
-2026-11-06 22:29:33,053 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-40
-2026-11-06 22:29:33,057 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-41
-2026-11-06 22:29:33,070 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-47
-2026-11-06 22:29:33,071 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-43
-2026-11-06 22:29:33,071 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-44
-2026-11-06 22:29:33,081 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-45
-2026-11-06 22:29:33,085 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-46
-2026-11-06 22:29:33,089 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-48
-2026-11-06 22:29:33,094 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-49
-2026-11-06 22:29:33,100 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-50
-2026-11-06 22:29:33,109 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-51
-2026-11-06 22:29:33,113 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-52
-2026-11-06 22:29:33,113 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-53
-2026-11-06 22:29:33,116 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-54
-2026-11-06 22:29:33,126 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-55
-2026-11-06 22:29:33,131 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-57
-2026-11-06 22:29:33,131 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-56
-2026-11-06 22:29:33,135 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-58
-2026-11-06 22:29:33,136 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-59
-2026-11-06 22:29:33,146 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-60
-2026-11-06 22:29:33,150 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-61
-2026-11-06 22:29:33,152 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-62
-2026-11-06 22:29:33,156 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-64
-2026-11-06 22:29:33,160 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-63
-2026-11-06 22:29:33,163 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-65
-2026-11-06 22:29:33,164 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-66
-2026-11-06 22:29:33,175 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-68
-2026-11-06 22:29:33,176 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-67
-2026-11-06 22:29:33,178 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-69
-2026-11-06 22:29:33,189 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-71
-2026-11-06 22:29:33,191 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-70
-2026-11-06 22:29:33,194 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-72
-2026-11-06 22:29:33,204 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-73
-2026-11-06 22:29:33,207 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-75
-2026-11-06 22:29:33,209 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-74
-2026-11-06 22:29:33,212 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-76
-2026-11-06 22:29:33,223 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-77
-2026-11-06 22:29:33,224 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-82
-2026-11-06 22:29:33,227 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-79
-2026-11-06 22:29:33,228 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-78
-2026-11-06 22:29:33,233 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-81
-2026-11-06 22:29:33,236 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-80
-2026-11-06 22:29:33,249 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-84
-2026-11-06 22:29:33,249 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-83
-2026-11-06 22:29:33,254 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-85
-2026-11-06 22:29:33,256 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-86
-2026-11-06 22:29:33,268 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-88
-2026-11-06 22:29:33,268 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-87
-2026-11-06 22:29:33,276 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-90
-2026-11-06 22:29:33,276 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-89
-2026-11-06 22:29:33,284 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-91
-2026-11-06 22:29:33,287 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-96
-2026-11-06 22:29:33,291 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-92
-2026-11-06 22:29:33,294 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-93
-2026-11-06 22:29:33,298 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-95
-2026-11-06 22:29:33,300 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-94
-2026-11-06 22:29:33,307 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-97
-2026-11-06 22:29:33,311 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-98
-2026-11-06 22:29:33,312 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-101
-2026-11-06 22:29:33,321 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-100
-2026-11-06 22:29:33,322 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-99
-2026-11-06 22:29:33,331 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-102
-2026-11-06 22:29:33,335 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-103
-2026-11-06 22:29:33,335 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-106
-2026-11-06 22:29:33,341 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-104
-2026-11-06 22:29:33,352 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-105
-2026-11-06 22:29:33,354 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-107
-2026-11-06 22:29:33,358 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-108
-2026-11-06 22:29:33,363 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-109
-2026-11-06 22:29:33,375 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-110
-2026-11-06 22:29:33,379 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-111
-2026-11-06 22:29:33,382 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-113
-2026-11-06 22:29:33,384 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-112
-2026-11-06 22:29:33,393 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-114
-2026-11-06 22:29:33,394 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-115
-2026-11-06 22:29:33,396 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-116
-2026-11-06 22:29:33,399 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-117
-2026-11-06 22:29:33,411 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-119
-2026-11-06 22:29:33,412 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-118
-2026-11-06 22:29:33,408 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-125
-2026-11-06 22:29:33,413 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-120
-2026-11-06 22:29:33,418 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-121
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-45
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-61
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-34
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-77
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-54
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-34
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-54
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-23
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-85
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-49
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-85
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-56
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-46
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-56
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-33
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-70
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-33
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-25
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-114
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-70
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-88
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-61
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-40
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-114
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-40
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-41
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-25
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-41
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-46
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-49
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-23
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-45
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-81
-2026-11-06 22:29:33,421 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-35
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-78
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-81
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-113
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-80
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-78
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-80
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-77
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-21
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-22
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-21
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-22
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-83
-2026-11-06 22:29:33,422 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-88
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-83
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-74
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-38
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-10
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-112
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-59
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-75
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-59
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-6
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-75
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-6
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-18
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-113
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-18
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-35
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-112
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-67
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-65
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-10
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-38
-2026-11-06 22:29:33,425 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-65
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-73
-2026-11-06 22:29:33,425 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-73
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-74
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-86
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-20
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-53
-2026-11-06 22:29:33,428 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-86
-2026-11-06 22:29:33,428 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-20
-2026-11-06 22:29:33,428 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-53
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-19
-2026-11-06 22:29:33,423 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-1
-2026-11-06 22:29:33,426 INFO o.a.j.r.Summariser: summary +      1 in 00:00:01 =    1.2/s Avg:   256 Min:   256 Max:   256 Err:     0 (0.00%) Active: 111 Started: 122 Finished: 11
-2026-11-06 22:29:33,425 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-100
-2026-11-06 22:29:33,425 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-108
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-67
-2026-11-06 22:29:33,424 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-109
-2026-11-06 22:29:33,430 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-109
-2026-11-06 22:29:33,428 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-19
-2026-11-06 22:29:33,429 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-1
-2026-11-06 22:29:33,432 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-108
-2026-11-06 22:29:33,441 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-13
-2026-11-06 22:29:33,432 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-99
-2026-11-06 22:29:33,440 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-127
-2026-11-06 22:29:33,432 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-28
-2026-11-06 22:29:33,438 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-96
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-98
-2026-11-06 22:29:33,429 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-122
-2026-11-06 22:29:33,439 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-124
-2026-11-06 22:29:33,442 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-13
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-123
-2026-11-06 22:29:33,442 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-92
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-128
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-105
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-104
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-90
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-105
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-107
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-44
-2026-11-06 22:29:33,442 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-96
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-100
-2026-11-06 22:29:33,432 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-117
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-106
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-98
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-106
-2026-11-06 22:29:33,442 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-99
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-28
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-117
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-44
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-111
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-110
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-107
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-104
-2026-11-06 22:29:33,444 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-90
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-92
-2026-11-06 22:29:33,436 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-126
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-110
-2026-11-06 22:29:33,443 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-111
-2026-11-06 22:29:33,448 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-101
-2026-11-06 22:29:33,448 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-91
-2026-11-06 22:29:33,448 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-101
-2026-11-06 22:29:33,448 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-91
-2026-11-06 22:29:33,448 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-94
-2026-11-06 22:29:33,448 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-84
-2026-11-06 22:29:33,448 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-97
-2026-11-06 22:29:33,449 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-94
-2026-11-06 22:29:33,449 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-84
-2026-11-06 22:29:33,449 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-97
-2026-11-06 22:29:33,448 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-129
-2026-11-06 22:29:33,449 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-103
-2026-11-06 22:29:33,449 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-103
-2026-11-06 22:29:33,450 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-130
-2026-11-06 22:29:33,451 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-3
-2026-11-06 22:29:33,451 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-3
-2026-11-06 22:29:33,454 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-89
-2026-11-06 22:29:33,454 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-89
-2026-11-06 22:29:33,455 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-132
-2026-11-06 22:29:33,455 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-131
-2026-11-06 22:29:33,456 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-42
-2026-11-06 22:29:33,456 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-58
-2026-11-06 22:29:33,456 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-120
-2026-11-06 22:29:33,456 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-58
-2026-11-06 22:29:33,456 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-42
-2026-11-06 22:29:33,457 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-120
-2026-11-06 22:29:33,457 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-72
-2026-11-06 22:29:33,457 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-72
-2026-11-06 22:29:33,459 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-102
-2026-11-06 22:29:33,459 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-102
-2026-11-06 22:29:33,460 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-87
-2026-11-06 22:29:33,460 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-95
-2026-11-06 22:29:33,460 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-47
-2026-11-06 22:29:33,460 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-87
-2026-11-06 22:29:33,460 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-95
-2026-11-06 22:29:33,460 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-47
-2026-11-06 22:29:33,461 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-2
-2026-11-06 22:29:33,461 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-2
-2026-11-06 22:29:33,461 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-51
-2026-11-06 22:29:33,461 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-51
-2026-11-06 22:29:33,463 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-133
-2026-11-06 22:29:33,465 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-7
-2026-11-06 22:29:33,465 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-7
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-93
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-82
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-93
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-62
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-62
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-24
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-63
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-31
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-79
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-63
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-79
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-24
-2026-11-06 22:29:33,466 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-82
-2026-11-06 22:29:33,467 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-31
-2026-11-06 22:29:33,469 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-135
-2026-11-06 22:29:33,469 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-4
-2026-11-06 22:29:33,469 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-29
-2026-11-06 22:29:33,469 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-4
-2026-11-06 22:29:33,469 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-29
-2026-11-06 22:29:33,470 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-134
-2026-11-06 22:29:33,471 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-139
-2026-11-06 22:29:33,473 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-136
-2026-11-06 22:29:33,476 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-137
-2026-11-06 22:29:33,477 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-64
-2026-11-06 22:29:33,477 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-64
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-5
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-71
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-30
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-39
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-9
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-39
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-5
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-71
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-43
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-30
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-9
-2026-11-06 22:29:33,478 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-43
-2026-11-06 22:29:33,480 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-48
-2026-11-06 22:29:33,481 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-48
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-60
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-50
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-14
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-16
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-27
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-27
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-16
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-11
-2026-11-06 22:29:33,483 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-50
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-14
-2026-11-06 22:29:33,482 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-60
-2026-11-06 22:29:33,483 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-55
-2026-11-06 22:29:33,483 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-37
-2026-11-06 22:29:33,483 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-55
-2026-11-06 22:29:33,483 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-11
-2026-11-06 22:29:33,483 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-37
-2026-11-06 22:29:33,484 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-52
-2026-11-06 22:29:33,484 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-52
-2026-11-06 22:29:33,484 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-32
-2026-11-06 22:29:33,484 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-32
-2026-11-06 22:29:33,484 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-12
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-12
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-66
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-26
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-66
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-26
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-36
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-36
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-68
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-69
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-68
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-69
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-15
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-15
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-57
-2026-11-06 22:29:33,485 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-57
-2026-11-06 22:29:33,486 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-17
-2026-11-06 22:29:33,486 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-17
-2026-11-06 22:29:33,487 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-138
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-125
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-76
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-125
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-76
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-118
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-119
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-118
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-119
-2026-11-06 22:29:33,488 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-124
-2026-11-06 22:29:33,489 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-124
-2026-11-06 22:29:33,489 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-116
-2026-11-06 22:29:33,489 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-116
-2026-11-06 22:29:33,489 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-121
-2026-11-06 22:29:33,489 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-115
-2026-11-06 22:29:33,489 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-121
-2026-11-06 22:29:33,489 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-115
-2026-11-06 22:29:33,489 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-140
-2026-11-06 22:29:33,490 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-8
-2026-11-06 22:29:33,490 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-8
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-129
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-129
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-126
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-123
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-126
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-123
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-127
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-127
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-128
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-128
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-132
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-132
-2026-11-06 22:29:33,491 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-133
-2026-11-06 22:29:33,492 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-133
-2026-11-06 22:29:33,492 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-122
-2026-11-06 22:29:33,492 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-122
-2026-11-06 22:29:33,492 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-131
-2026-11-06 22:29:33,493 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-135
-2026-11-06 22:29:33,493 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-139
-2026-11-06 22:29:33,493 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-130
-2026-11-06 22:29:33,493 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-139
-2026-11-06 22:29:33,493 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-130
-2026-11-06 22:29:33,494 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-134
-2026-11-06 22:29:33,494 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-136
-2026-11-06 22:29:33,494 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-134
-2026-11-06 22:29:33,494 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-136
-2026-11-06 22:29:33,495 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-131
-2026-11-06 22:29:33,493 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-135
-2026-11-06 22:29:33,499 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-137
-2026-11-06 22:29:33,499 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-137
-2026-11-06 22:29:33,502 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-141
-2026-11-06 22:29:33,502 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-138
-2026-11-06 22:29:33,503 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-138
-2026-11-06 22:29:33,504 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-140
-2026-11-06 22:29:33,504 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-140
-2026-11-06 22:29:33,505 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-143
-2026-11-06 22:29:33,506 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-142
-2026-11-06 22:29:33,513 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-141
-2026-11-06 22:29:33,513 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-143
-2026-11-06 22:29:33,513 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-141
-2026-11-06 22:29:33,513 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-143
-2026-11-06 22:29:33,513 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-142
-2026-11-06 22:29:33,514 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-142
-2026-11-06 22:29:33,515 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-144
-2026-11-06 22:29:33,515 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-145
-2026-11-06 22:29:33,518 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-149
-2026-11-06 22:29:33,523 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-146
-2026-11-06 22:29:33,526 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-145
-2026-11-06 22:29:33,526 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-145
-2026-11-06 22:29:33,526 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-147
-2026-11-06 22:29:33,526 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-144
-2026-11-06 22:29:33,526 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-144
-2026-11-06 22:29:33,529 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-149
-2026-11-06 22:29:33,529 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-149
-2026-11-06 22:29:33,533 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-148
-2026-11-06 22:29:33,533 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-146
-2026-11-06 22:29:33,533 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-146
-2026-11-06 22:29:33,535 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-150
-2026-11-06 22:29:33,536 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-153
-2026-11-06 22:29:33,537 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-147
-2026-11-06 22:29:33,537 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-147
-2026-11-06 22:29:33,543 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-148
-2026-11-06 22:29:33,543 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-148
-2026-11-06 22:29:33,545 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-155
-2026-11-06 22:29:33,545 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-153
-2026-11-06 22:29:33,545 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-150
-2026-11-06 22:29:33,545 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-153
-2026-11-06 22:29:33,545 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-150
-2026-11-06 22:29:33,547 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-151
-2026-11-06 22:29:33,552 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-152
-2026-11-06 22:29:33,555 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-151
-2026-11-06 22:29:33,555 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-155
-2026-11-06 22:29:33,555 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-155
-2026-11-06 22:29:33,555 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-151
-2026-11-06 22:29:33,561 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-154
-2026-11-06 22:29:33,563 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-159
-2026-11-06 22:29:33,564 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-152
-2026-11-06 22:29:33,564 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-152
-2026-11-06 22:29:33,569 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-156
-2026-11-06 22:29:33,571 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-154
-2026-11-06 22:29:33,572 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-154
-2026-11-06 22:29:33,572 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-159
-2026-11-06 22:29:33,572 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-159
-2026-11-06 22:29:33,577 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-157
-2026-11-06 22:29:33,580 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-156
-2026-11-06 22:29:33,580 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-156
-2026-11-06 22:29:33,581 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-158
-2026-11-06 22:29:33,587 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-157
-2026-11-06 22:29:33,587 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-157
-2026-11-06 22:29:33,589 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-160
-2026-11-06 22:29:33,590 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-158
-2026-11-06 22:29:33,590 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-158
-2026-11-06 22:29:33,591 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-162
-2026-11-06 22:29:33,593 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-161
-2026-11-06 22:29:33,596 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-166
-2026-11-06 22:29:33,599 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-162
-2026-11-06 22:29:33,599 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-160
-2026-11-06 22:29:33,600 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-162
-2026-11-06 22:29:33,600 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-160
-2026-11-06 22:29:33,603 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-163
-2026-11-06 22:29:33,603 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-161
-2026-11-06 22:29:33,603 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-161
-2026-11-06 22:29:33,607 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-165
-2026-11-06 22:29:33,607 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-164
-2026-11-06 22:29:33,608 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-166
-2026-11-06 22:29:33,608 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-166
-2026-11-06 22:29:33,614 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-163
-2026-11-06 22:29:33,614 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-163
-2026-11-06 22:29:33,617 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-165
-2026-11-06 22:29:33,617 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-164
-2026-11-06 22:29:33,617 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-165
-2026-11-06 22:29:33,617 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-164
-2026-11-06 22:29:33,621 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-167
-2026-11-06 22:29:33,624 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-168
-2026-11-06 22:29:33,631 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-169
-2026-11-06 22:29:33,631 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-167
-2026-11-06 22:29:33,631 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-167
-2026-11-06 22:29:33,635 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-168
-2026-11-06 22:29:33,635 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-168
-2026-11-06 22:29:33,636 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-170
-2026-11-06 22:29:33,636 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-171
-2026-11-06 22:29:33,643 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-169
-2026-11-06 22:29:33,643 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-169
-2026-11-06 22:29:33,645 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-170
-2026-11-06 22:29:33,645 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-171
-2026-11-06 22:29:33,645 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-170
-2026-11-06 22:29:33,645 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-171
-2026-11-06 22:29:33,645 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-173
-2026-11-06 22:29:33,646 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-172
-2026-11-06 22:29:33,653 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-172
-2026-11-06 22:29:33,653 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-172
-2026-11-06 22:29:33,654 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-174
-2026-11-06 22:29:33,657 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-173
-2026-11-06 22:29:33,657 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-173
-2026-11-06 22:29:33,658 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-175
-2026-11-06 22:29:33,658 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-176
-2026-11-06 22:29:33,663 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-177
-2026-11-06 22:29:33,666 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-174
-2026-11-06 22:29:33,666 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-174
-2026-11-06 22:29:33,668 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-176
-2026-11-06 22:29:33,668 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-176
-2026-11-06 22:29:33,668 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-175
-2026-11-06 22:29:33,668 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-175
-2026-11-06 22:29:33,670 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-179
-2026-11-06 22:29:33,672 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-178
-2026-11-06 22:29:33,674 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-177
-2026-11-06 22:29:33,674 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-177
-2026-11-06 22:29:33,676 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-180
-2026-11-06 22:29:33,680 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-179
-2026-11-06 22:29:33,680 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-179
-2026-11-06 22:29:33,681 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-178
-2026-11-06 22:29:33,681 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-178
-2026-11-06 22:29:33,682 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-181
-2026-11-06 22:29:33,686 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-182
-2026-11-06 22:29:33,686 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-180
-2026-11-06 22:29:33,686 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-180
-2026-11-06 22:29:33,692 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-188
-2026-11-06 22:29:33,692 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-183
-2026-11-06 22:29:33,693 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-181
-2026-11-06 22:29:33,693 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-181
-2026-11-06 22:29:33,696 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-182
-2026-11-06 22:29:33,696 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-182
-2026-11-06 22:29:33,701 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-184
-2026-11-06 22:29:33,702 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-183
-2026-11-06 22:29:33,702 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-188
-2026-11-06 22:29:33,702 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-183
-2026-11-06 22:29:33,702 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-188
-2026-11-06 22:29:33,706 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-185
-2026-11-06 22:29:33,709 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-186
-2026-11-06 22:29:33,713 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-184
-2026-11-06 22:29:33,713 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-189
-2026-11-06 22:29:33,713 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-184
-2026-11-06 22:29:33,714 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-187
-2026-11-06 22:29:33,717 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-185
-2026-11-06 22:29:33,717 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-185
-2026-11-06 22:29:33,717 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-186
-2026-11-06 22:29:33,717 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-186
-2026-11-06 22:29:33,722 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-191
-2026-11-06 22:29:33,722 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-189
-2026-11-06 22:29:33,722 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-189
-2026-11-06 22:29:33,723 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-187
-2026-11-06 22:29:33,723 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-187
-2026-11-06 22:29:33,724 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-190
-2026-11-06 22:29:33,728 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-192
-2026-11-06 22:29:33,732 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-191
-2026-11-06 22:29:33,732 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-191
-2026-11-06 22:29:33,733 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-193
-2026-11-06 22:29:33,733 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-190
-2026-11-06 22:29:33,733 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-190
-2026-11-06 22:29:33,737 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-194
-2026-11-06 22:29:33,738 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-192
-2026-11-06 22:29:33,739 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-192
-2026-11-06 22:29:33,744 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-193
-2026-11-06 22:29:33,744 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-193
-2026-11-06 22:29:33,745 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-196
-2026-11-06 22:29:33,748 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-194
-2026-11-06 22:29:33,748 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-194
-2026-11-06 22:29:33,748 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-195
-2026-11-06 22:29:33,756 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-197
-2026-11-06 22:29:33,756 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-198
-2026-11-06 22:29:33,756 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-199
-2026-11-06 22:29:33,760 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-195
-2026-11-06 22:29:33,760 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-196
-2026-11-06 22:29:33,760 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-195
-2026-11-06 22:29:33,760 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-196
-2026-11-06 22:29:33,764 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-200
-2026-11-06 22:29:33,769 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-197
-2026-11-06 22:29:33,769 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-197
-2026-11-06 22:29:33,769 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-199
-2026-11-06 22:29:33,770 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-199
-2026-11-06 22:29:33,770 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-198
-2026-11-06 22:29:33,770 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-198
-2026-11-06 22:29:33,775 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-200
-2026-11-06 22:29:33,775 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-200
-2026-11-06 22:29:33,775 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
-2026-11-06 22:29:33,775 INFO o.a.j.s.FileServer: Close: tokens.csv
-2026-11-06 22:29:33,777 INFO o.a.j.r.Summariser: summary +    199 in 00:00:00 =  557.4/s Avg:   141 Min:     6 Max:   333 Err:     0 (0.00%) Active: 0 Started: 200 Finished: 200
-2026-11-06 22:29:33,777 INFO o.a.j.r.Summariser: summary =    200 in 00:00:01 =  163.5/s Avg:   142 Min:     6 Max:   333 Err:     0 (0.00%)
-2026-11-06 22:29:33,778 INFO o.a.j.JMeter: Generating Dashboard
-2026-11-06 22:29:33,778 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
-2026-11-06 22:29:33,785 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
-2026-11-06 22:29:34,457 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
-2026-11-06 22:29:34,457 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
-2026-11-06 22:29:34,472 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
-2026-11-06 22:29:34,472 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
-2026-11-06 22:29:34,486 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
-2026-11-06 22:29:34,489 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
-2026-11-06 22:29:34,489 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
-2026-11-06 22:29:34,489 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
-2026-11-06 22:29:34,527 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
-2026-11-06 22:29:34,528 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
-2026-11-06 22:29:34,528 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
-2026-11-06 22:29:34,528 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
-2026-11-06 22:29:34,532 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
-2026-11-06 22:29:34,532 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 1400 samples
-2026-11-06 22:29:34,532 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
-2026-11-06 22:29:34,532 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
-2026-11-06 22:29:34,532 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
-2026-11-06 22:29:34,532 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
-2026-11-06 22:29:34,532 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
-2026-11-06 22:29:34,534 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
-2026-11-06 22:29:34,534 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
-2026-11-06 22:29:34,534 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
-2026-11-06 22:29:34,534 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
-2026-11-06 22:29:34,534 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
-2026-11-06 22:29:34,534 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 3000 samples
-2026-11-06 22:29:34,534 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 600 samples
-2026-11-06 22:29:34,534 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 200 samples
-2026-11-06 22:29:34,536 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 200 samples produced in 707ms on channel 0
-2026-11-06 22:29:34,536 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
-2026-11-06 22:29:34,640 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary?in context
-2026-11-06 22:29:34,640 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
-2026-11-06 22:29:34,642 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
-2026-11-06 22:29:34,642 INFO o.a.j.r.d.JsonExporter: Checking output folder
-2026-11-06 22:29:34,643 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to D:\Idea\IDEA_Projects\hm-dianping\loadtest\report-200\statistics.json
-2026-11-06 22:29:34,683 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
-2026-11-06 22:29:34,685 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: D:\Idea\IDEA_Projects\hm-dianping\loadtest\report-200
-2026-11-06 22:29:34,790 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: D:\Idea\IDEA_Projects\hm-dianping\loadtest\report-200, creating folder structure
-2026-11-06 22:29:34,792 INFO o.a.j.r.d.TemplateVisitor: Copying folder from 'D:\Idea\tools\apache-jmeter-5.6.3\bin\report-template' to 'D:\Idea\IDEA_Projects\hm-dianping\loadtest\report-200', got message: D:\Idea\IDEA_Projects\hm-dianping\loadtest\report-200, found non empty folder with following content [D:\Idea\IDEA_Projects\hm-dianping\loadtest\report-200\statistics.json], will be ignored
-2026-11-06 22:29:35,086 INFO o.a.j.JMeter: Dashboard generated
+2026-11-07 16:03:07,164 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-11-07 16:03:07,186 INFO o.a.j.JMeter: Loading user properties from: D:\Idea\tools\apache-jmeter-5.6.3\bin\user.properties
+2026-11-07 16:03:07,187 INFO o.a.j.JMeter: Loading system properties from: D:\Idea\tools\apache-jmeter-5.6.3\bin\system.properties
+2026-11-07 16:03:07,187 INFO o.a.j.JMeter: Setting JMeter property: threads=50
+2026-11-07 16:03:07,187 INFO o.a.j.JMeter: Setting JMeter property: ramp=0
+2026-11-07 16:03:07,187 INFO o.a.j.JMeter: Setting JMeter property: csv=tokens_same.csv
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: Version 5.6.3
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: java.version=11.0.32.1
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: os.name=Windows 11
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: os.arch=amd64
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: os.version=10.0
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: file.encoding=GBK
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: java.awt.headless=true
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-11-07 16:03:07,196 INFO o.a.j.JMeter: Available Processors =16
+2026-11-07 16:03:07,206 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-11-07 16:03:07,206 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-11-07 16:03:07,206 INFO o.a.j.JMeter: JMeterHome=D:\Idea\tools\apache-jmeter-5.6.3
+2026-11-07 16:03:07,206 INFO o.a.j.JMeter: user.dir  =D:\Idea\IDEA_Projects\hm-dianping\loadtest
+2026-11-07 16:03:07,207 INFO o.a.j.JMeter: PWD       =D:\Idea\IDEA_Projects\hm-dianping\loadtest
+2026-11-07 16:03:07,222 INFO o.a.j.JMeter: IP: 192.168.100.100 Name: Ciallo FullName: Ciallo
+2026-11-07 16:03:07,235 INFO o.a.j.s.FileServer: Default base='D:\Idea\IDEA_Projects\hm-dianping\loadtest'
+2026-11-07 16:03:07,236 INFO o.a.j.s.FileServer: Set new base='D:\Idea\IDEA_Projects\hm-dianping\loadtest'
+2026-11-07 16:03:07,489 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-11-07 16:03:07,513 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-11-07 16:03:07,516 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-11-07 16:03:07,519 INFO o.a.j.s.SaveService: Loading file: seckill.jmx
+2026-11-07 16:03:07,605 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-07 16:03:07,605 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-07 16:03:07,605 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-07 16:03:07,605 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-07 16:03:07,605 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-11-07 16:03:07,605 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-11-07 16:03:07,616 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-11-07 16:03:07,639 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-11-07 16:03:07,640 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-07 16:03:07,640 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-07 16:03:07,651 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-11-07 16:03:07,651 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-11-07 16:03:08,055 INFO o.a.j.JMeter: Running test (1794038588055)
+2026-11-07 16:03:08,077 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : 秒杀线程组
+2026-11-07 16:03:08,078 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group 秒杀线程组.
+2026-11-07 16:03:08,078 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-11-07 16:03:08,078 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=50 ramp-up=0 delayedStart=false
+2026-11-07 16:03:08,150 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-11-07 16:03:08,150 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-43
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-41
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-28
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-33
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-16
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-19
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-6
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-36
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-13
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-25
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-8
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-14
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-44
+2026-11-07 16:03:08,314 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-17
+2026-11-07 16:03:08,316 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-7
+2026-11-07 16:03:08,320 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-3
+2026-11-07 16:03:08,322 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-4
+2026-11-07 16:03:08,323 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-12
+2026-11-07 16:03:08,325 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-50
+2026-11-07 16:03:08,326 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-35
+2026-11-07 16:03:08,326 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-29
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-26
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-11
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-10
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-9
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-24
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-18
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-49
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-21
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-23
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-34
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-37
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-40
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-32
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-48
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-47
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-5
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-30
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-46
+2026-11-07 16:03:08,328 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-15
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-1
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-42
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-38
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-2
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-31
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-39
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-20
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-45
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-27
+2026-11-07 16:03:08,327 INFO o.a.j.t.JMeterThread: Thread started: 秒杀线程组 1-22
+2026-11-07 16:03:08,330 INFO o.a.j.s.FileServer: Stored: tokens_same.csv
+2026-11-07 16:03:08,439 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Ciallo
+2026-11-07 16:03:08,458 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-11-07 16:03:08,461 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-11-07 16:03:08,461 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-11-07 16:03:08,461 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-11-07 16:03:08,461 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-48
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-8
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-12
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-15
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-48
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-16
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-20
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-15
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-14
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-38
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-10
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-35
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-16
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-5
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-9
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-5
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-2
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-42
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-25
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-27
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-25
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-27
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-33
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-33
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-1
+2026-11-07 16:03:08,848 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-36
+2026-11-07 16:03:08,848 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-36
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-9
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-18
+2026-11-07 16:03:08,850 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-37
+2026-11-07 16:03:08,850 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-37
+2026-11-07 16:03:08,850 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-21
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-13
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-35
+2026-11-07 16:03:08,850 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-13
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-11
+2026-11-07 16:03:08,851 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-7
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-38
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-22
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-4
+2026-11-07 16:03:08,853 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-22
+2026-11-07 16:03:08,853 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-4
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-41
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-45
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-30
+2026-11-07 16:03:08,855 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-41
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-46
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-50
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-34
+2026-11-07 16:03:08,855 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-50
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-6
+2026-11-07 16:03:08,855 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-12
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-32
+2026-11-07 16:03:08,855 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-6
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-44
+2026-11-07 16:03:08,856 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-44
+2026-11-07 16:03:08,855 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-46
+2026-11-07 16:03:08,855 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-30
+2026-11-07 16:03:08,855 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-45
+2026-11-07 16:03:08,853 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-14
+2026-11-07 16:03:08,853 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-20
+2026-11-07 16:03:08,853 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-11
+2026-11-07 16:03:08,858 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-32
+2026-11-07 16:03:08,853 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-10
+2026-11-07 16:03:08,850 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-49
+2026-11-07 16:03:08,858 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-8
+2026-11-07 16:03:08,852 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-31
+2026-11-07 16:03:08,852 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-3
+2026-11-07 16:03:08,859 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-7
+2026-11-07 16:03:08,850 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-28
+2026-11-07 16:03:08,859 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-3
+2026-11-07 16:03:08,859 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-28
+2026-11-07 16:03:08,859 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-21
+2026-11-07 16:03:08,849 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-40
+2026-11-07 16:03:08,849 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-17
+2026-11-07 16:03:08,848 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-1
+2026-11-07 16:03:08,860 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-40
+2026-11-07 16:03:08,848 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-29
+2026-11-07 16:03:08,860 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-29
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-24
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-43
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-26
+2026-11-07 16:03:08,861 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-24
+2026-11-07 16:03:08,861 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-43
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-39
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-47
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-23
+2026-11-07 16:03:08,847 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-42
+2026-11-07 16:03:08,862 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-23
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-2
+2026-11-07 16:03:08,846 INFO o.a.j.t.JMeterThread: Thread is done: 秒杀线程组 1-19
+2026-11-07 16:03:08,862 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-47
+2026-11-07 16:03:08,862 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-19
+2026-11-07 16:03:08,862 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-39
+2026-11-07 16:03:08,860 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-17
+2026-11-07 16:03:08,859 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-49
+2026-11-07 16:03:08,859 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-18
+2026-11-07 16:03:08,862 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-26
+2026-11-07 16:03:08,858 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-34
+2026-11-07 16:03:08,863 INFO o.a.j.t.JMeterThread: Thread finished: 秒杀线程组 1-31
+2026-11-07 16:03:08,863 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-11-07 16:03:08,864 INFO o.a.j.s.FileServer: Close: tokens_same.csv
+2026-11-07 16:03:08,873 INFO o.a.j.r.Summariser: summary =     50 in 00:00:01 =   61.2/s Avg:   132 Min:   123 Max:   137 Err:     0 (0.00%)
