@@ -1,0 +1,23 @@
+# 哨兵模式覆盖文件
+#
+# 用法：
+#   docker compose -f docker-compose.yml -f docker-compose.sentinel.yml up -d
+#
+# 前提：先启动哨兵实验环境（1 主 2 从 + 3 哨兵）
+#   cd D:\Idea\docker-lab\redis-sentinel && docker compose up -d
+#
+# 作用：把 app 容器接入哨兵所在网络，并让它通过哨兵发现主库
+
+services:
+  app:
+    networks:
+      - default
+      - sentinelnet
+    environment:
+      SPRING_REDIS_SENTINEL_MASTER: mymaster
+      SPRING_REDIS_SENTINEL_NODES: 172.28.0.101:26379,172.28.0.102:26380,172.28.0.103:26381
+
+networks:
+  sentinelnet:
+    external: true
+    name: redis-sentinel_redisnet
