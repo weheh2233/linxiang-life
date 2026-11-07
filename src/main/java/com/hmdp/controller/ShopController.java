@@ -34,7 +34,8 @@ public class ShopController {
     @GetMapping("/{id}")
     public Result queryShopById(@PathVariable("id") Long id) {
 
-        return Result.ok(shopService.queryById(id));
+        // service 已经返回 Result，这里不要再包一层
+        return shopService.queryById(id);
     }
 
     /**

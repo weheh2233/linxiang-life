@@ -147,15 +147,37 @@ Lua SADD（Redis）→ count 校验（MySQL 读）→ 唯一索引 uk_user_vouch
 
 ## 快速开始
 
-### 1. 启动依赖
+### 方式一：容器一键启动（推荐）
 
 ```bash
-docker compose up -d          # Redis(6379) + RabbitMQ(5672/15672)
+docker compose up -d --build
+docker compose logs -f app
 ```
 
-MySQL 需本机安装（3306），执行 `src/main/resources/db/hmdp.sql` 初始化。
+会启动 **MySQL + Redis + RabbitMQ + 应用** 四个容器：
 
-### 2. 关键配置（`application.yaml`）
+| 服务 | 宿主端口 | 说明 |
+|---|---|---|
+| MySQL | 3307 | 容器内 3306，避开本机已装的 MySQL；首次启动自动执行 `db/hmdp.sql` |
+| Redis | 6379 | 密码 123456 |
+| RabbitMQ | 5672 / 15672 | 管理台 guest/guest |
+| 应用 | 8081 | 多阶段构建（Maven 编译 + JRE 运行） |
+
+> 首次启动 MySQL 需要初始化数据目录并导入建表脚本，Windows 上约 3~5 分钟，
+> `app` 容器会等待 `mysql` 健康检查通过后再启动。
+>
+> 建表脚本来自 MySQL 5.6 时代，含 `DEFAULT '0000-00-00 00:00:00'`，
+> 因此容器启动参数里放宽了 `sql_mode`，否则 MySQL 8 会报 `Invalid default value`。
+
+### 方式二：本地开发
+
+```bash
+docker compose up -d mysql redis rabbitmq   # 只起依赖
+```
+
+然后在 IDEA 里运行 `HmDianPingApplication`（连接 `127.0.0.1`）。
+
+### 关键配置（`application.yaml`）
 
 ```yaml
 spring:

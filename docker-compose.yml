@@ -1,11 +1,46 @@
-# 本地开发依赖：Redis + RabbitMQ（MySQL 仍是本机安装，端口 3306）
-# 启动：docker compose up -d
+# ============================================================
+# 一键启动全套依赖 + 应用
 #
-# Redis   ：6379，密码 123456（与 application.yaml 一致）
-# RabbitMQ：5672（AMQP）、15672（管理台 guest/guest）
+#   docker compose up -d --build        # 首次构建并启动
+#   docker compose logs -f app          # 看应用日志
+#   docker compose down                 # 停止（保留数据）
+#   docker compose down -v              # 停止并清空数据
+#
+# 端口映射（宿主侧）：
+#   MySQL     3307  -> 容器 3306   （避开本机已装的 MySQL）
+#   Redis     6379
+#   RabbitMQ  5672 / 15672（管理台 guest/guest）
+#   应用      8081
+# ============================================================
 
 services:
-  # 与 application.yaml 中 spring.redis 的配置保持一致：6379 / 密码 123456
+  mysql:
+    image: mysql:8.0
+    container_name: hmdp-mysql
+    # 建表脚本来自 MySQL 5.6 时代，含 DEFAULT '0000-00-00 00:00:00'，
+    # MySQL 8 严格模式下会报 Invalid default value，因此放宽 sql_mode
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_general_ci
+      --sql-mode=NO_ENGINE_SUBSTITUTION
+    environment:
+      MYSQL_ROOT_PASSWORD: "1234"
+      MYSQL_DATABASE: hmdp
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次启动时自动执行建表脚本
+      - ./src/main/resources/db/hmdp.sql:/docker-entrypoint-initdb.d/01-hmdp.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p1234"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      # 首次启动要初始化数据目录 + 执行建表脚本，Windows 上可能要几分钟
+      start_period: 180s
+    restart: unless-stopped
+
   redis:
     image: redis:7-alpine
     container_name: hmdp-redis
@@ -14,23 +49,58 @@ services:
       - "6379:6379"
     volumes:
       - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "123456", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     restart: unless-stopped
 
   rabbitmq:
-    # 与 mp_docker_springcloud_RabbitMq_Es 项目使用同一镜像（本地已有，无需拉取）
     # 基于 rabbitmq:3.13.7，已启用 management + delayed_message_exchange
     image: mp_docker_springcloud_rabbitmq_es-rabbitmq:latest
     container_name: hmdp-rabbitmq
-    ports:
-      - "5672:5672"      # AMQP 协议端口，应用连这个
-      - "15672:15672"    # 管理台
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hmdp-app
+    ports:
+      - "8081:8081"
+    environment:
+      # 容器内通过服务名互相访问；Spring Boot 会自动把这些环境变量映射到配置项
+      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/hmdp?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: "1234"
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PASSWORD: "123456"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
+  mysql-data:
   redis-data:
   rabbitmq-data:

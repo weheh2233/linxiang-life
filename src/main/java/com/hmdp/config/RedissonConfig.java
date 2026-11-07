@@ -3,44 +3,29 @@ package com.hmdp.config;
 import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
 import org.redisson.config.Config;
+import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.util.StringUtils;
 
 /**
- * redisson配置类
+ * Redisson 配置。
  *
- * @author sea
- * @date 2023-06-04
+ * <p>地址与密码从 {@code spring.redis.*} 读取，不再硬编码，
+ * 这样本地开发（127.0.0.1）和容器部署（服务名 redis）可以共用一份代码。</p>
  */
 @Configuration
 public class RedissonConfig {
-    @Bean
-    public RedissonClient redissonClient(){
-        // 配置类
+
+    @Bean(destroyMethod = "shutdown")
+    public RedissonClient redissonClient(RedisProperties redisProperties) {
         Config config = new Config();
-        // 添加redis地址，这里添加了单节点地址，也可以使用config.userClusterServers()添加集群地址
-        config.useSingleServer().setAddress("redis://127.0.0.1:6379").setPassword("123456");
-        // 创建RedissonClient对象
+        config.useSingleServer()
+                .setAddress("redis://" + redisProperties.getHost() + ":" + redisProperties.getPort())
+                .setDatabase(redisProperties.getDatabase());
+        if (StringUtils.hasText(redisProperties.getPassword())) {
+            config.useSingleServer().setPassword(redisProperties.getPassword());
+        }
         return Redisson.create(config);
     }
-
-//    @Bean
-//    public RedissonClient redissonClient2(){
-//        // 配置类
-//        Config config = new Config();
-//        // 添加redis地址，这里添加了单节点地址，也可以使用config.userClusterServers()添加集群地址
-//        config.useSingleServer().setAddress("redis://127.0.0.1:6380");
-//        // 创建RedissonClient对象
-//        return Redisson.create(config);
-//    }
-//
-//    @Bean
-//    public RedissonClient redissonClient3(){
-//        // 配置类
-//        Config config = new Config();
-//        // 添加redis地址，这里添加了单节点地址，也可以使用config.userClusterServers()添加集群地址
-//        config.useSingleServer().setAddress("redis://127.0.0.1:6381");
-//        // 创建RedissonClient对象
-//        return Redisson.create(config);
-//    }
 }
