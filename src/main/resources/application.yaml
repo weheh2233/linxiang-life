@@ -58,6 +58,10 @@ logging:
   level:
     com.hmdp: info
 hmdp:
+  seckill:
+    # 对账任务：启动后 1 分钟第一次执行，之后每 5 分钟一次
+    reconcile-initial-delay-ms: 60000
+    reconcile-interval-ms: 300000
   cache:
     # mutex   ：互斥锁重建，保证同一时刻只有一次数据库查询（强一致）
     # logical ：逻辑过期 + 异步重建，过期瞬间返回旧值（高可用）

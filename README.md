@@ -88,6 +88,9 @@ RabbitMQ → SeckillOrderConsumer
 1. **路由失败不会进死信队列**——没有队列接收，死信机制压根不触发，消息被静默丢弃。
    必须靠 `publisher-returns` + ReturnCallback 才能发现。
 2. **死信消费者必须吞掉所有异常**——否则消息会再次 reject 回到死信队列，形成二阶死循环。
+3. **回补本身也可能失败**（比如回补时 Redis 不可用），所以还需要事后核对：
+   `SeckillReconcileTask` 定时比对「Redis 库存 / 已下单集合」与「MySQL 库存 / 订单数」，
+   连续两次不一致才告警（过滤在途消息造成的短暂偏差），只检测不自动修正。
 
 ### 幂等的三层防护
 
