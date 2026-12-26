@@ -33,6 +33,7 @@ build/
 loadtest/*.jtl
 loadtest/report-*/
 loadtest/jmeter*.log
+loadtest/last-*.log
 
 ### VS Code ###
 .vscode/

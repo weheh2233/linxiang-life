@@ -1,7 +1,10 @@
 package com.hmdp.mapper;
 
-import com.hmdp.entity.SeckillVoucher;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.hmdp.entity.SeckillVoucher;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 /**
  * <p>
@@ -11,6 +14,10 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @author 虎哥
  * @since 2022-01-04
  */
+@Mapper
 public interface SeckillVoucherMapper extends BaseMapper<SeckillVoucher> {
+
+    @Select("SELECT stock FROM tb_seckill_voucher WHERE voucher_id = #{voucherId} FOR UPDATE")
+    Integer selectStockForUpdate(@Param("voucherId") Long voucherId);
 
 }

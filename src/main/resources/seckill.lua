@@ -3,7 +3,7 @@
 local voucherId = ARGV[1]
 -- 1.2.用户id
 local userId = ARGV[2]
--- 1.3 订单id     -- ARGV[3] orderId：本脚本不再使用，由 Java 侧组装消息体
+-- 1.3 订单id
 local orderId = ARGV[3]
 
 -- 2.数据key
@@ -43,5 +43,9 @@ end
 redis.call('incrby', stockKey, -1)
 -- 3.5.下单（保存用户）sadd orderKey userId
 redis.call('sadd', orderKey, userId)
+-- 3.6.在扣减成功后，把这条“发送意图”写进 ZSET
+-- member = orderId:voucherId:userId，score = 毫秒时间戳
+local pendingMember = orderId .. ':' .. voucherId .. ':' .. userId
+redis.call('zadd', 'seckill:pending', now, pendingMember)
 
 return 0

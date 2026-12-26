@@ -30,7 +30,8 @@ public class SeckillDeadLetterConsumer {
                 message.getOrderId(), message.getVoucherId(), message.getUserId());
 
         try {
-            voucherOrderService.rollbackSeckill(message.getVoucherId(), message.getUserId());
+            voucherOrderService.abandonPending(
+                    message.getOrderId(), message.getVoucherId(), message.getUserId());
         } catch (Exception e) {
             // 回补失败只能人工介入，但不能让异常逃出去，否则死信消息会被反复重投
             log.error("死信回补失败，需要人工处理: orderId={}, voucherId={}, userId={}",

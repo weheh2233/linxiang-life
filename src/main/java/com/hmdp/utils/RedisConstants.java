@@ -26,4 +26,10 @@ public class RedisConstants {
     /** 优惠卷的开始、结束时间*/
     public static final String SECKILL_BEGIN_KEY = "seckill:begin:";
     public static final String SECKILL_END_KEY = "seckill:end:";
+    /** 秒杀待投递意图 outbox，member=orderId:voucherId:userId，score=毫秒时间戳 */
+    public static final String SECKILL_PENDING_KEY = "seckill:pending";
+    /** pending 重投计数，field=member */
+    public static final String SECKILL_PENDING_RETRY_KEY = "seckill:pending:retry";
+    /** relay 多实例互斥锁 */
+    public static final String SECKILL_RELAY_LOCK = "lock:seckill:relay";
 }

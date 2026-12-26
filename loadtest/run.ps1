@@ -1,4 +1,4 @@
-﻿<#
+<#
   秒杀压测一键脚本
   用法：
     powershell -ExecutionPolicy Bypass -File run.ps1 -Threads 500
@@ -8,7 +8,9 @@ param(
     [int]$Threads = 500,
     [int]$Stock   = 3000,
     [int]$Ramp    = 1,
-    [int]$Voucher = 19
+    [int]$Voucher = 19,
+    [string]$Csv  = 'tokens.csv',
+    [string]$Tag  = ''
 )
 
 $ErrorActionPreference = 'Continue'
@@ -21,7 +23,8 @@ $RPass         = '123456'
 $WorkDir       = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 function Run-Sql($sql) {
-    (& $MYSQL -uroot -p1234 -D hmdp -N -e $sql 2>&1) | Where-Object { "$_" -notlike '*Warning*' }
+    # 应用连的是容器 MySQL（宿主 3307），不是本机 3306，必须显式指定端口
+    (& $MYSQL '--host=127.0.0.1' '--port=3307' -uroot -p1234 -D hmdp -N -e $sql 2>&1) | Where-Object { "$_" -notlike '*Warning*' }
 }
 function Redis-Cli([string]$cmd) {
     docker exec $REDIS redis-cli -a $RPass --no-auth-warning -n 11 $cmd.Split(' ')
@@ -34,9 +37,13 @@ if (-not (Test-NetConnection -ComputerName 127.0.0.1 -Port 8081 -WarningAction S
 
 Write-Host "[1/4] reset data: stock=$Stock" -ForegroundColor Cyan
 Run-Sql "DELETE FROM tb_voucher_order WHERE voucher_id=$Voucher;" | Out-Null
-Run-Sql "UPDATE tb_seckill_voucher SET stock=$Stock WHERE voucher_id=$Voucher;" | Out-Null
+# 同时把活动时间设为进行中，否则 Lua 会返回「未开始 / 已结束」
+Run-Sql "UPDATE tb_seckill_voucher SET stock=$Stock, begin_time=NOW()-INTERVAL 1 HOUR, end_time=NOW()+INTERVAL 1 DAY WHERE voucher_id=$Voucher;" | Out-Null
 Redis-Cli "DEL seckill:order:$Voucher" | Out-Null
 Redis-Cli "SET seckill:stock:$Voucher $Stock" | Out-Null
+$nowMs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+Redis-Cli "SET seckill:begin:$Voucher $($nowMs - 3600000)" | Out-Null
+Redis-Cli "SET seckill:end:$Voucher $($nowMs + 86400000)" | Out-Null
 Start-Sleep -Seconds 2
 
 Write-Host "[2/4] run: threads=$Threads stock=$Stock" -ForegroundColor Cyan
@@ -44,8 +51,9 @@ $env:JAVA_HOME = $JAVA_HOME_DIR
 $env:PATH = "$JAVA_HOME_DIR\bin;$env:PATH"
 Set-Location $WorkDir
 
-$jtl = "result-$Threads.jtl"
-$rep = "report-$Threads"
+$suffix = if ($Tag) { "-$Tag" } else { '' }
+$jtl = "result-$Threads$suffix.jtl"
+$rep = "report-$Threads$suffix"
 Remove-Item $jtl -Force -ErrorAction SilentlyContinue
 Remove-Item $rep -Recurse -Force -ErrorAction SilentlyContinue
 
@@ -54,7 +62,7 @@ $appProc = if ($conn) { Get-Process -Id $conn.OwningProcess } else { $null }
 $cpu0 = if ($appProc) { $appProc.CPU } else { 0 }
 $t0 = Get-Date
 
-$jmArgs = @('-n', '-t', 'seckill.jmx', "-Jthreads=$Threads", "-Jramp=$Ramp", '-l', $jtl, '-e', '-o', $rep)
+$jmArgs = @('-n', '-t', 'seckill.jmx', "-Jthreads=$Threads", "-Jramp=$Ramp", "-Jcsv=$Csv", '-l', $jtl, '-e', '-o', $rep)
 Write-Host ("  cmd: jmeter " + ($jmArgs -join ' ')) -ForegroundColor DarkGray
 $jmOut = & $JMETER @jmArgs 2>&1
 $jmOut | Out-File jmeter-last.log -Encoding utf8

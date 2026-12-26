@@ -11,12 +11,13 @@ import org.springframework.amqp.rabbit.connection.CorrelationData;
  */
 @Getter
 public class SeckillCorrelationData extends CorrelationData {
-
+    private final Long orderId;
     private final Long voucherId;
     private final Long userId;
 
-    public SeckillCorrelationData(String id, Long voucherId, Long userId) {
-        super(id);
+    public SeckillCorrelationData(Long orderId, Long voucherId, Long userId) {
+        super(String.valueOf(orderId));
+        this.orderId = orderId;
         this.voucherId = voucherId;
         this.userId = userId;
     }

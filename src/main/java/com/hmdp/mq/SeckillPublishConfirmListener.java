@@ -54,7 +54,7 @@ public class SeckillPublishConfirmListener
 
         if (correlationData instanceof SeckillCorrelationData) {
             SeckillCorrelationData data = (SeckillCorrelationData) correlationData;
-            rollback(data.getVoucherId(), data.getUserId());
+            rollback(data.getVoucherId(), data.getUserId(),data.getOrderId());
         }
     }
 
@@ -72,15 +72,15 @@ public class SeckillPublishConfirmListener
 
         try {
             SeckillMessage seckillMessage = objectMapper.readValue(body, SeckillMessage.class);
-            rollback(seckillMessage.getVoucherId(), seckillMessage.getUserId());
+            rollback(seckillMessage.getVoucherId(), seckillMessage.getUserId(), seckillMessage.getOrderId());
         } catch (Exception e) {
             log.error("退回消息解析失败，无法自动回补，需人工处理: body={}", body, e);
         }
     }
 
-    private void rollback(Long voucherId, Long userId) {
+    private void rollback(Long voucherId, Long userId, Long orderId) {
         try {
-            voucherOrderService.rollbackSeckill(voucherId, userId);
+            voucherOrderService.rollbackSeckill(voucherId, userId, orderId);
         } catch (Exception e) {
             log.error("消息投递失败后回补异常: voucherId={}, userId={}", voucherId, userId, e);
         }
